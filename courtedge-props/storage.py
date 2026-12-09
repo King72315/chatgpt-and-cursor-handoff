@@ -1,14 +1,15 @@
 from __future__ import annotations
-import os, requests
+import os, json, requests
 
 class Store:
     def __init__(self):
-        self.url=os.environ["SUPABASE_URL"].rstrip("/")+"/rest/v1"; self.key=os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-        self.h={"apikey":self.key,"Authorization":"Bearer "+self.key,"Content-Type":"application/json"}
+        auth=json.loads(os.environ["HQ_FIELD_PROP_CARD_AUTH"])
+        self.url=os.getenv("PROP_STORE_URL","https://yaspahedskhewkzhkxxl.supabase.co/functions/v1/courtedge-props-store")
+        self.h={"apikey":auth["anon"],"Authorization":"Bearer "+auth["anon"],"x-field-card-key":auth["secret"],"Content-Type":"application/json"}
     def _get(self,table,params):
-        r=requests.get(f"{self.url}/{table}",headers=self.h,params=params,timeout=20); r.raise_for_status(); return r.json()
+        r=requests.get(self.url,headers=self.h,params={"table":table,**params},timeout=20); r.raise_for_status(); return r.json()
     def _post(self,table,row):
-        h={**self.h,"Prefer":"return=representation"}; r=requests.post(f"{self.url}/{table}",headers=h,json=row,timeout=20); r.raise_for_status(); return r.json()
+        r=requests.post(self.url,headers=self.h,params={"table":table},json=row,timeout=20); r.raise_for_status(); return r.json()
     def slate(self,day):
         q=self._get("courtedge_prop_slates",{"slate_date":f"eq.{day}","select":"*","limit":1}); return q[0] if q else None
     def publish(self,day,payload):
