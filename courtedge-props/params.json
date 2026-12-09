@@ -1,0 +1,17 @@
+{
+  "model": "CourtEdge Props v1 (NBA) - tested 2026-12-08",
+  "source": "sportsdataverse-data GitHub releases: espn_nba_player_boxscores/player_box_{season}.parquet and espn_nba_team_boxscores/team_box_{season}.parquet",
+  "minutes_half_life_games": 5,
+  "rate_half_life_games": 20,
+  "position_prior_minutes": 60,
+  "new_season_carry": 0.2,
+  "team_form_window_games": 15,
+  "opponent_weight": {"points": 0.75, "rebounds": 0.5, "assists": 0.75},
+  "pace_weight": {"points": 1.0, "rebounds": 1.0, "assists": 0.5},
+  "skew_alpha_negative_binomial": {"points": 0.04, "rebounds": 0.08, "assists": 0.04},
+  "eligibility": {"min_prior_games": 10, "min_projected_minutes": 20, "min_games_this_season": 10},
+  "line_floor": {"points": 9.5, "rebounds": 3.5, "assists": 2.5},
+  "points_min_confidence": 0.60,
+  "confidence_cap": [0.50, 0.85],
+  "backtest_2026_27_fair_lines": {"all": 0.578, "points": 0.564, "rebounds": 0.571, "assists": 0.602, "daily_top10": 0.706, "pct_under_all": 0.518, "over_hit": 0.589, "under_hit": 0.568, "top10_pct_under": 0.52, "top10_over_hit": 0.725, "top10_under_hit": 0.688}
+}
