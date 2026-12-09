@@ -15,8 +15,8 @@ class Store:
     def publish(self,day,payload):
         topic=f"courtedge:props:v1:daily:{day}"
         row={"topic":topic,"slate_date":day,"payload":payload,"source_health":payload["source_health"]}
-        created=self._post("courtedge_prop_slates",row)[0]
-        self._post("courtedge_prop_slate_backups",{"slate_id":created["id"],"topic":topic,"payload":payload})
-        return created
+        # An AFTER INSERT database trigger creates the immutable backup atomically.
+        return self._post("courtedge_prop_slates",row)[0]
     def outcome(self,event): return self._post("courtedge_prop_outcomes",event)[0]
+    def outcomes_batch(self,events): return self._post("courtedge_prop_outcomes",events) if events else []
     def outcomes(self,day): return self._get("courtedge_prop_outcomes",{"slate_date":f"eq.{day}","select":"*","order":"recorded_at.asc"})

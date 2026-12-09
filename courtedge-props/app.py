@@ -46,7 +46,7 @@ def grade(day:date):
     store=Store(); slate=store.slate(str(day))
     if not slate: raise HTTPException(404,"slate not found")
     latest={x["pick_id"]:x for x in store.outcomes(str(day))}
-    now=datetime.now(timezone.utc); made=[]
+    now=datetime.now(timezone.utc); pending=[]
     current_games={g["game_id"]:g for g in scoreboard(day)}
     for pick in slate["payload"]["picks"]:
         old=latest.get(pick["pick_id"]); terminal=old and old["status"] in ("WON","LOST","VOID")
@@ -61,7 +61,8 @@ def grade(day:date):
         elif now>tip+timedelta(hours=4): status="AWAITING_RESULT"; actual=None
         else: status="IN_PROGRESS"; actual=None
         if not old or old["status"]!=status:
-            made.append(store.outcome({"slate_date":str(day),"pick_id":pick["pick_id"],"game_id":pick["game_id"],"athlete_id":pick["athlete_id"],"status":status,"actual":actual,"source":"ESPN summary JSON"}))
+            pending.append({"slate_date":str(day),"pick_id":pick["pick_id"],"game_id":pick["game_id"],"athlete_id":pick["athlete_id"],"status":status,"actual":actual,"source":"ESPN summary JSON"})
+    made=store.outcomes_batch(pending)
     return {"appended":len(made),"events":made}
 
 class BookLine(BaseModel):

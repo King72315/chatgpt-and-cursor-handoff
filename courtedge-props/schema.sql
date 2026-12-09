@@ -25,6 +25,13 @@ create table if not exists public.courtedge_prop_adjustments (
 create or replace function public.reject_courtedge_prop_mutation() returns trigger language plpgsql as $$ begin raise exception 'CourtEdge prop records are append-only'; end $$;
 drop trigger if exists courtedge_prop_slates_immutable on public.courtedge_prop_slates;
 create trigger courtedge_prop_slates_immutable before update or delete on public.courtedge_prop_slates for each row execute function public.reject_courtedge_prop_mutation();
+create or replace function public.backup_courtedge_prop_slate() returns trigger language plpgsql as $$
+begin
+ insert into public.courtedge_prop_slate_backups(slate_id,topic,payload) values(new.id,new.topic,new.payload) on conflict(topic) do nothing;
+ return new;
+end $$;
+drop trigger if exists courtedge_prop_slates_backup_after_insert on public.courtedge_prop_slates;
+create trigger courtedge_prop_slates_backup_after_insert after insert on public.courtedge_prop_slates for each row execute function public.backup_courtedge_prop_slate();
 drop trigger if exists courtedge_prop_backups_immutable on public.courtedge_prop_slate_backups;
 create trigger courtedge_prop_backups_immutable before update or delete on public.courtedge_prop_slate_backups for each row execute function public.reject_courtedge_prop_mutation();
 drop trigger if exists courtedge_prop_outcomes_immutable on public.courtedge_prop_outcomes;
