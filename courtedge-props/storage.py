@@ -20,10 +20,15 @@ class Store:
         r.raise_for_status()
     def slate(self,day):
         q=self._get("courtedge_prop_slates",{"slate_date":f"eq.{day}","select":"*","limit":1}); return q[0] if q else None
+    def book_lines(self,day):
+        rows=self._get("courtedge_prop_book_lines",{"slate_date":f"eq.{day}","select":"*","order":"recorded_at.asc"})
+        return {r["pick_id"]:r for r in rows}
+    def availability(self,day):
+        rows=self._get("courtedge_prop_availability",{"slate_date":f"eq.{day}","select":"*","order":"checked_at.asc"})
+        return {int(r["athlete_id"]):r for r in rows}
     def publish(self,day,payload):
         topic=f"courtedge:props:v1:daily:{day}"
         row={"topic":topic,"slate_date":day,"payload":payload,"source_health":payload["source_health"]}
-        # An AFTER INSERT database trigger creates the immutable backup atomically.
         return self._post("courtedge_prop_slates",row)[0]
     def outcome(self,event): return self._post("courtedge_prop_outcomes",event)[0]
     def outcomes_batch(self,events): return self._post("courtedge_prop_outcomes",events) if events else []
