@@ -886,6 +886,16 @@
       "issueNumber": 96,
       "reason": "assigned",
       "at": "2026-12-09T07:09:50Z"
+    },
+    "issue_comment:7543260975": {
+      "issueNumber": 95,
+      "reason": "gateway-message",
+      "at": "2026-12-09T07:05:45Z"
+    },
+    "issue_comment:7543350593": {
+      "issueNumber": 96,
+      "reason": "gateway-message",
+      "at": "2026-12-09T07:10:07Z"
     }
   },
   "issues": {
