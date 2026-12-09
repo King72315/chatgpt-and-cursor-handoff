@@ -47,10 +47,11 @@ def grade(day:date):
     if not slate: raise HTTPException(404,"slate not found")
     latest={x["pick_id"]:x for x in store.outcomes(str(day))}
     now=datetime.now(timezone.utc); made=[]
+    current_games={g["game_id"]:g for g in scoreboard(day)}
     for pick in slate["payload"]["picks"]:
         old=latest.get(pick["pick_id"]); terminal=old and old["status"] in ("WON","LOST","VOID")
         if terminal: continue
-        game=next(g for g in slate["payload"]["games"] if g["game_id"]==pick["game_id"])
+        game=current_games.get(pick["game_id"],next(g for g in slate["payload"]["games"] if g["game_id"]==pick["game_id"]))
         tip=datetime.fromisoformat(game["start"].replace("Z","+00:00"))
         if game["completed"]:
             actual=final_players(game["game_id"]).get(pick["athlete_id"],{}).get(pick["lane"])
