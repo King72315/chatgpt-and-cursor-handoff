@@ -1,5 +1,5 @@
 from __future__ import annotations
-import os, json, requests
+import os, json, time, requests
 
 class Store:
     def __init__(self):
@@ -7,9 +7,17 @@ class Store:
         self.url=os.getenv("PROP_STORE_URL","https://yaspahedskhewkzhkxxl.supabase.co/functions/v1/courtedge-props-store")
         self.h={"apikey":auth["anon"],"Authorization":"Bearer "+auth["anon"],"x-field-card-key":auth["secret"],"Content-Type":"application/json"}
     def _get(self,table,params):
-        r=requests.get(self.url,headers=self.h,params={"table":table,**params},timeout=60); r.raise_for_status(); return r.json()
+        for attempt in range(3):
+            r=requests.get(self.url,headers=self.h,params={"table":table,**params},timeout=140)
+            if r.status_code<500: r.raise_for_status(); return r.json()
+            if attempt<2: time.sleep(2**attempt)
+        r.raise_for_status()
     def _post(self,table,row):
-        r=requests.post(self.url,headers=self.h,params={"table":table},json=row,timeout=60); r.raise_for_status(); return r.json()
+        for attempt in range(3):
+            r=requests.post(self.url,headers=self.h,params={"table":table},json=row,timeout=140)
+            if r.status_code<500: r.raise_for_status(); return r.json()
+            if attempt<2: time.sleep(2**attempt)
+        r.raise_for_status()
     def slate(self,day):
         q=self._get("courtedge_prop_slates",{"slate_date":f"eq.{day}","select":"*","limit":1}); return q[0] if q else None
     def publish(self,day,payload):
