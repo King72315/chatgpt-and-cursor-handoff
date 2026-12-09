@@ -881,6 +881,11 @@
       "issueNumber": 95,
       "reason": "assigned",
       "at": "2026-12-09T07:05:35Z"
+    },
+    "issue_comment:7543344749": {
+      "issueNumber": 96,
+      "reason": "assigned",
+      "at": "2026-12-09T07:09:50Z"
     }
   },
   "issues": {
@@ -2311,6 +2316,51 @@
         }
       ],
       "updatedAt": "2026-12-09T07:05:35Z"
+    },
+    "96": {
+      "issueNumber": 96,
+      "generation": 1,
+      "state": "ASSIGNED",
+      "simulatedAssignment": false,
+      "projectRepository": "King72315/tennisedge",
+      "approvedScope": "riri-assign\n\nProject repository: `King72315/tennisedge`\n\nImplement, test, deploy, and live-verify the display-only change described above. King has approved the normal deployment. Do not alter formulas, stored lane data, APIs, grading, or the Railway startup command.",
+      "authorizationCommentId": "7543344749",
+      "executionTrigger": "issue_comment:7543344749",
+      "followUpCount": 0,
+      "followUpLimit": 2,
+      "continuationSpendCents": 0,
+      "continuationSpendLimitCents": 200,
+      "agentId": null,
+      "completionPullRequest": null,
+      "pendingContinuation": null,
+      "continuations": [],
+      "ownerDecisionRequired": false,
+      "duplicateTriggerIds": [],
+      "agentRuns": [],
+      "reports": [],
+      "reviews": [],
+      "previousCycles": [],
+      "history": [
+        {
+          "at": "2026-12-09T07:09:50Z",
+          "deliveryId": "issue_comment:7543344749",
+          "from": null,
+          "to": "AUTHORIZED",
+          "actor": "King72315",
+          "kind": "issue_comment",
+          "note": "authorization comment"
+        },
+        {
+          "at": "2026-12-09T07:09:50Z",
+          "deliveryId": "issue_comment:7543344749",
+          "from": "AUTHORIZED",
+          "to": "ASSIGNED",
+          "actor": "King72315",
+          "kind": "issue_comment",
+          "note": "assignment recorded"
+        }
+      ],
+      "updatedAt": "2026-12-09T07:09:50Z"
     }
   }
 }
