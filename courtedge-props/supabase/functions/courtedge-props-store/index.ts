@@ -1,7 +1,7 @@
 const expectedHash='32dc4ba5f0818a7c87fcf233212c3d4de81a144f666c0834f01d4dce588383b7';
 const enc=new TextEncoder();
 const hex=(b:ArrayBuffer)=>[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');
-const allowed=new Set(['courtedge_prop_slates','courtedge_prop_slate_backups','courtedge_prop_outcomes','courtedge_prop_book_lines','courtedge_prop_adjustments']);
+const allowed=new Set(['courtedge_prop_slates','courtedge_prop_slate_backups','courtedge_prop_outcomes','courtedge_prop_book_lines','courtedge_prop_adjustments','courtedge_prop_availability']);
 const base=new URL('/rest/v1/',Deno.env.get('SUPABASE_URL'));
 const service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const dbHeaders={apikey:service,Authorization:'Bearer '+service};
