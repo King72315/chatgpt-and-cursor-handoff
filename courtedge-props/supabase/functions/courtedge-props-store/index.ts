@@ -14,12 +14,12 @@ Deno.serve(async req=>{
   const target=new URL(table,base);
   for(const [k,v] of u.searchParams)if(k!=='table')target.searchParams.append(k,v);
   if(req.method==='GET'){
-    const r=await fetch(target,{headers:dbHeaders,signal:AbortSignal.timeout(10000)});
+    const r=await fetch(target,{headers:dbHeaders,signal:AbortSignal.timeout(30000)});
     return new Response(r.body,{status:r.status,headers:{'Content-Type':'application/json','Cache-Control':'private,no-store'}});
   }
   if(req.method==='POST'){
     const body=await req.json();
-    const r=await fetch(target,{method:'POST',headers:{...dbHeaders,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
+    const r=await fetch(target,{method:'POST',headers:{...dbHeaders,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
     return new Response(r.body,{status:r.status,headers:{'Content-Type':'application/json','Cache-Control':'private,no-store'}});
   }
   return reply(405,{error:'GET or POST required'});

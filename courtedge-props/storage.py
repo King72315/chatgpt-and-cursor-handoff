@@ -7,9 +7,9 @@ class Store:
         self.url=os.getenv("PROP_STORE_URL","https://yaspahedskhewkzhkxxl.supabase.co/functions/v1/courtedge-props-store")
         self.h={"apikey":auth["anon"],"Authorization":"Bearer "+auth["anon"],"x-field-card-key":auth["secret"],"Content-Type":"application/json"}
     def _get(self,table,params):
-        r=requests.get(self.url,headers=self.h,params={"table":table,**params},timeout=20); r.raise_for_status(); return r.json()
+        r=requests.get(self.url,headers=self.h,params={"table":table,**params},timeout=60); r.raise_for_status(); return r.json()
     def _post(self,table,row):
-        r=requests.post(self.url,headers=self.h,params={"table":table},json=row,timeout=20); r.raise_for_status(); return r.json()
+        r=requests.post(self.url,headers=self.h,params={"table":table},json=row,timeout=60); r.raise_for_status(); return r.json()
     def slate(self,day):
         q=self._get("courtedge_prop_slates",{"slate_date":f"eq.{day}","select":"*","limit":1}); return q[0] if q else None
     def publish(self,day,payload):
