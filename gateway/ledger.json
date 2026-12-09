@@ -876,6 +876,11 @@
       "issueNumber": 90,
       "reason": "gateway-message",
       "at": "2026-10-26T16:53:30Z"
+    },
+    "issue_comment:7543257482": {
+      "issueNumber": 95,
+      "reason": "assigned",
+      "at": "2026-12-09T07:05:35Z"
     }
   },
   "issues": {
@@ -2261,6 +2266,51 @@
         }
       ],
       "updatedAt": "2026-10-26T16:53:20Z"
+    },
+    "95": {
+      "issueNumber": 95,
+      "generation": 1,
+      "state": "ASSIGNED",
+      "simulatedAssignment": false,
+      "projectRepository": null,
+      "approvedScope": "riri-assign\n\nKing approved this display-only BetBrain HQ change. Implement it in the actual app/card renderer, preserve all underlying data and formulas, deploy through the normal app workflow, and report completion on this issue.",
+      "authorizationCommentId": "7543257482",
+      "executionTrigger": "issue_comment:7543257482",
+      "followUpCount": 0,
+      "followUpLimit": 2,
+      "continuationSpendCents": 0,
+      "continuationSpendLimitCents": 200,
+      "agentId": null,
+      "completionPullRequest": null,
+      "pendingContinuation": null,
+      "continuations": [],
+      "ownerDecisionRequired": false,
+      "duplicateTriggerIds": [],
+      "agentRuns": [],
+      "reports": [],
+      "reviews": [],
+      "previousCycles": [],
+      "history": [
+        {
+          "at": "2026-12-09T07:05:35Z",
+          "deliveryId": "issue_comment:7543257482",
+          "from": null,
+          "to": "AUTHORIZED",
+          "actor": "King72315",
+          "kind": "issue_comment",
+          "note": "authorization comment"
+        },
+        {
+          "at": "2026-12-09T07:05:35Z",
+          "deliveryId": "issue_comment:7543257482",
+          "from": "AUTHORIZED",
+          "to": "ASSIGNED",
+          "actor": "King72315",
+          "kind": "issue_comment",
+          "note": "assignment recorded"
+        }
+      ],
+      "updatedAt": "2026-12-09T07:05:35Z"
     }
   }
 }
